@@ -1,0 +1,5 @@
+com\training\quiz\controller\QuizController.class
+com\training\quiz\service\QuizService.class
+com\training\quiz\QuizApplication.class
+com\training\quiz\model\Question.class
+com\training\quiz\model\QuizResult.class

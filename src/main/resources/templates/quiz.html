@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>GitHub Copilot Knowledge Quiz</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}"/>
+</head>
+<body>
+<div class="container">
+    <header class="quiz-header">
+        <div class="logo">🤖</div>
+        <h1>GitHub Copilot Knowledge Quiz</h1>
+        <p class="subtitle">Test your understanding of GitHub Copilot before the Kata</p>
+    </header>
+
+    <form th:action="@{/submit}" method="post" id="quizForm">
+        <div th:each="question, iterStat : ${questions}" class="question-card">
+            <div class="question-number">Q<span th:text="${iterStat.count}"></span></div>
+            <p class="question-text" th:text="${question.text}"></p>
+            <div class="options">
+                <label th:each="option, optStat : ${question.options}"
+                       class="option-label"
+                       th:for="${'q' + question.id + '_opt' + optStat.index}">
+                    <input type="radio"
+                           th:id="${'q' + question.id + '_opt' + optStat.index}"
+                           th:name="${'answer_' + question.id}"
+                           th:value="${optStat.index}"
+                           required/>
+                    <span class="option-letter" th:text="${optStat.index == 0 ? 'A' : optStat.index == 1 ? 'B' : optStat.index == 2 ? 'C' : 'D'}"></span>
+                    <span th:text="${option}"></span>
+                </label>
+            </div>
+        </div>
+
+        <div class="submit-section">
+            <button type="submit" class="btn-submit">Submit Answers →</button>
+        </div>
+    </form>
+</div>
+
+<script>
+    // Highlight selected option visually
+    document.querySelectorAll('.option-label input[type=radio]').forEach(radio => {
+        radio.addEventListener('change', () => {
+            const group = radio.closest('.options');
+            group.querySelectorAll('.option-label').forEach(l => l.classList.remove('selected'));
+            radio.closest('.option-label').classList.add('selected');
+        });
+    });
+</script>
+</body>
+</html>

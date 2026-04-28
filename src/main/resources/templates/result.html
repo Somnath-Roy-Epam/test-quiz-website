@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Quiz Results – GitHub Copilot Quiz</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}"/>
+</head>
+<body>
+<div class="container">
+    <header class="quiz-header">
+        <div class="logo">📊</div>
+        <h1>Your Results</h1>
+    </header>
+
+    <!-- Score Card -->
+    <div class="score-card"
+         th:classappend="${result.percentage >= 70 ? 'score-pass' : 'score-fail'}">
+        <div class="score-circle">
+            <span class="score-number" th:text="${result.score}"></span>
+            <span class="score-divider">/</span>
+            <span class="score-total" th:text="${result.total}"></span>
+        </div>
+        <div class="score-percentage" th:text="${result.percentage + '%'}"></div>
+        <div class="score-grade" th:text="${result.grade}"></div>
+    </div>
+
+    <!-- Answer Review -->
+    <h2 class="review-heading">Answer Review</h2>
+    <div th:each="question : ${result.questions}" class="review-card"
+         th:classappend="${result.isCorrect(question.id)} ? 'review-correct' : 'review-wrong'">
+
+        <div class="review-status" th:text="${result.isCorrect(question.id)} ? '✓' : '✗'"></div>
+        <div class="review-body">
+            <p class="question-text" th:text="${question.text}"></p>
+            <ul class="review-options">
+                <li th:each="option, optStat : ${question.options}"
+                    th:classappend="${optStat.index == question.correctAnswerIndex ? 'correct-answer' :
+                                     (optStat.index == result.submittedAnswers[question.id] and !result.isCorrect(question.id)) ? 'wrong-answer' : ''}">
+                    <span class="option-letter"
+                          th:text="${optStat.index == 0 ? 'A' : optStat.index == 1 ? 'B' : optStat.index == 2 ? 'C' : 'D'}"></span>
+                    <span th:text="${option}"></span>
+                    <span th:if="${optStat.index == question.correctAnswerIndex}" class="badge-correct">✓ Correct</span>
+                    <span th:if="${optStat.index == result.submittedAnswers[question.id] and !result.isCorrect(question.id)}"
+                          class="badge-wrong">✗ Your Answer</span>
+                </li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="retry-section">
+        <a th:href="@{/}" class="btn-submit">Try Again</a>
+    </div>
+</div>
+</body>
+</html>
